@@ -14,9 +14,11 @@ Authenticity: The use of keys known only by the 'factory' and bootloader should 
     - Version: the firmware version
     - Message: the firmware release message
     - Secret: where the encryption keys are stored
-3. Launch the Stellaris emulator: `python3 ./bl_emulate.py`
+3. Launch the Stellaris emulator: `python3 ./bl_emulate.py --debug`
+    - Debug: for launching a GDB debug server. Optional.
 4. Run an update: `python3 ./fw_update.py --firmware "../firmware/gcc/protected.bin" --debug`
     - Firmware: the encrypted firmware that will be uploaded to the emulated Stellaris. This should be the out-file for fw_protect.py.
+    - Debug: prints out debug messages on factory side. Optional.
 
 ## Libraries
 The Python cryptography library we will be using is PyCryptodome.  
