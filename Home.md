@@ -1,17 +1,23 @@
 # Welcome to the Team Brugh wiki!
-This wiki will detail how we are implementing our security.
+This wiki will detail the security measures that we (Team Brugh) are implementing.
 
-## The CIA Triad
+## Tackling the CIA Triad
 Confidentiality: This is guaranteed by the use of AES encryption, specifically AES-GCM encryption, which implements AES-CTR.  
 Integrity: The GHASH should prevent tampering of data.  
 Authenticity: The use of keys known only by the 'factory' and bootloader should provide authenticity.
 
+## Running the Program
+1. Generate keys and build bootloader: `python3 ./bl_build.py`
+2. Encrypt firmware: `python3 ./fw_protect.py --infile ../firmware/gcc/main.bin --outfile ../firmware/gcc/protected.bin --version 0 --message lolz --secret ../bootloader/secret_build_output.txt`
+    - In-file: the firmware that is to be encrypted
+    - Out-file: the destination for the encrypted firmware
+    - Version: the firmware version
+    - Message: the firmware release message
+    - Secret: where the encryption keys are stored
+3. Launch the Stellaris emulator: `python3 ./bl_emulate.py`
+4. Run an update: `python3 ./fw_update.py --firmware "../firmware/gcc/protected.bin" --debug`
+    - Firmware: the encrypted firmware that will be uploaded to the emulated Stellaris. This should be the out-file for fw_protect.py.
+
 ## Libraries
 The Python cryptography library we will be using is PyCryptodome.  
 The C cryptography library we will be using is BearSSL.
-
-## Important Files
-- bootloader.c: The bootloader for the Stellaris emulator
-- bl_build.py: Generates keys and compiles bootloader code
-- fw_protect.py: Encrypts and packs the firmware and release message into packets
-- fw_update.py: Takes packets and pushes to the emulator
